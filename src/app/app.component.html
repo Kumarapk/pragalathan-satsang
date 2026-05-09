@@ -1,4 +1,29 @@
-<div class="app-shell">
-  <h1>{{ title }}</h1>
-  <p>Welcome to your Angular application.</p>
-</div>
+<nav class="navbar">
+  <div class="nav-inner container">
+    <a routerLink="/" class="brand">
+      <span class="brand-om">ॐ</span>
+      <span class="brand-name">Pragalathan Satsang</span>
+    </a>
+    <button class="hamburger" (click)="menuOpen = !menuOpen" [class.active]="menuOpen">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen=false"><i class="fas fa-home"></i> Home</a></li>
+      <li><a routerLink="/audio" routerLinkActive="active" (click)="menuOpen=false"><i class="fas fa-music"></i> Audio</a></li>
+      <li><a routerLink="/video" routerLinkActive="active" (click)="menuOpen=false"><i class="fas fa-video"></i> Video</a></li>
+      <li><a routerLink="/documents" routerLinkActive="active" (click)="menuOpen=false"><i class="fas fa-book-open"></i> Documents</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer-om">ॐ நமச்சிவாய</p>
+    <p class="footer-text">Pragalathan Satsang &mdash; Devotion, Knowledge & Grace</p>
+    <p class="footer-copy">&copy; {{ currentYear }} Pragalathan Satsang. All rights reserved.</p>
+  </div>
+</footer>

@@ -8,4 +8,6 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'Pragalathan Satsang';
+  menuOpen = false;
+  currentYear = new Date().getFullYear();
 }

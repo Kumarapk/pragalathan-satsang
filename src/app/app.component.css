@@ -1,13 +1,124 @@
-.app-shell {
-  max-width: 800px;
-  margin: 3rem auto;
-  padding: 1rem 2rem;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+.navbar {
+  background: var(--nav-bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
 }
 
-h1 {
-  margin-top: 0;
-  color: #2c3e50;
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+}
+
+.brand-om {
+  font-size: 1.8rem;
+  color: var(--saffron);
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: 'Noto Serif', serif;
+  font-size: 1.15rem;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+}
+
+.nav-links li a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #CCC;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  background: var(--saffron);
+  color: white;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.footer {
+  background: var(--nav-bg);
+  color: #AAA;
+  text-align: center;
+  padding: 28px 20px;
+  margin-top: auto;
+}
+
+.footer-om {
+  font-size: 1.4rem;
+  color: var(--saffron);
+  font-family: 'Noto Serif', serif;
+  margin-bottom: 6px;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: #666;
+}
+
+@media (max-width: 680px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--nav-bg);
+    flex-direction: column;
+    padding: 12px 20px;
+    gap: 4px;
+    border-top: 1px solid #333;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
 }

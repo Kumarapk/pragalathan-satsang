@@ -1,0 +1,77 @@
+<section class="hero">
+  <div class="hero-content container">
+    <div class="hero-om">ॐ</div>
+    <h1 class="hero-title">Pragalathan Satsang</h1>
+    <p class="hero-tagline">ஒன்றே குலம் ஒருவனே தேவன் &mdash; One caste, One God</p>
+    <p class="hero-sub">A sacred space for devotion, learning and spiritual upliftment through the path of Shaiva Siddhanta</p>
+    <div class="hero-actions">
+      <a routerLink="/audio" class="btn-primary"><i class="fas fa-play"></i> Listen Now</a>
+      <a routerLink="/documents" class="btn-outline"><i class="fas fa-book-open"></i> Read Scriptures</a>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</section>
+
+<section class="features page-section">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-star"></i> Explore Our Library</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Devotional content curated for your spiritual journey</p>
+    <div class="features-grid">
+      <a *ngFor="let f of features" [routerLink]="f.route" class="feature-card card">
+        <div class="feature-icon" [style.color]="f.color">
+          <i [class]="f.icon"></i>
+        </div>
+        <h3 class="feature-title">{{ f.title }}</h3>
+        <p class="feature-desc">{{ f.desc }}</p>
+        <span class="feature-link">Explore <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="container">
+    <blockquote class="quote">
+      <p>"அன்பே சிவம் — Love is Shiva"</p>
+      <cite>— Thiruvasagam, Manickavasagar</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="about page-section">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-info-circle"></i> About Satsang</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Pragalathan Satsang is a devotional gathering rooted in the traditions of <strong>Shaiva Siddhanta</strong> — the ancient Tamil Shaivite philosophical tradition. Our satsang brings together devotees to collectively study, chant, and experience the timeless teachings of the Shaivite saints.</p>
+        <br>
+        <p>Through the sacred hymns of the <strong>Thiruvasagam</strong>, <strong>Thiruppugazh</strong>, and the <strong>Tevaram</strong>, we explore the path of devotion (Bhakti), knowledge (Jnana), and service (Karma Yoga).</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <i class="fas fa-om"></i>
+          <div>
+            <h4>Shaiva Siddhanta</h4>
+            <p>Rooted in the oldest living philosophical tradition of South India</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <i class="fas fa-music"></i>
+          <div>
+            <h4>Sacred Music</h4>
+            <p>Thiruvasagam, Thiruppugazh, and Tevaram in classical tradition</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <i class="fas fa-users"></i>
+          <div>
+            <h4>Community</h4>
+            <p>Open to all seekers regardless of background</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

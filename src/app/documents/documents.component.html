@@ -1,0 +1,54 @@
+<div class="page-section">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-book-open"></i> Documents Library</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Scriptures &bull; Puranas &bull; Philosophy &bull; Prayer Guides &bull; Mantras</p>
+
+    <div class="controls">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search documents..." [(ngModel)]="searchQuery" (input)="onSearch()">
+      </div>
+      <div class="category-chips">
+        <button *ngFor="let cat of categories"
+                class="chip"
+                [class.active]="selectedCategory === cat"
+                (click)="filterByCategory(cat)">{{ cat }}</button>
+      </div>
+    </div>
+
+    <div class="doc-grid">
+      <div *ngFor="let doc of filteredDocuments" class="doc-card card">
+        <div class="doc-header">
+          <div class="doc-icon-wrap">
+            <i [class]="doc.icon"></i>
+          </div>
+          <div class="doc-badges">
+            <span class="badge">{{ doc.category }}</span>
+          </div>
+        </div>
+        <h4 class="doc-title">{{ doc.title }}</h4>
+        <p class="doc-desc">{{ doc.description }}</p>
+        <div class="doc-meta">
+          <span class="meta-chip"><i class="fas fa-file-pdf"></i> {{ doc.pages }} pages</span>
+          <span class="meta-chip"><i class="fas fa-language"></i> {{ doc.language }}</span>
+        </div>
+        <div class="doc-actions">
+          <button class="btn-view" (click)="view(doc)" [disabled]="!doc.src">
+            <i class="fas fa-eye"></i> View
+          </button>
+          <button class="btn-download" (click)="download(doc)" [disabled]="!doc.src">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </div>
+        <div *ngIf="!doc.src" class="doc-note">
+          <i class="fas fa-info-circle"></i> Add PDF file to enable
+        </div>
+      </div>
+      <div *ngIf="filteredDocuments.length === 0" class="empty-state">
+        <i class="fas fa-book-open"></i>
+        <p>No documents found</p>
+      </div>
+    </div>
+  </div>
+</div>

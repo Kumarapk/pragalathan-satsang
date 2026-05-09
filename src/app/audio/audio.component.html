@@ -1,0 +1,68 @@
+<div class="page-section">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-music"></i> Audio Library</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Thiruvasagam &bull; Thiruppugazh &bull; Tevaram &bull; Bhajans</p>
+
+    <div class="controls">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search by title or artist..." [(ngModel)]="searchQuery" (input)="onSearch()">
+      </div>
+      <div class="category-chips">
+        <button *ngFor="let cat of categories"
+                class="chip"
+                [class.active]="selectedCategory === cat"
+                (click)="filterByCategory(cat)">{{ cat }}</button>
+      </div>
+    </div>
+
+    <div class="track-list">
+      <div *ngFor="let track of filteredTracks"
+           class="track-item card"
+           [class.playing]="isCurrentTrack(track)"
+           (click)="play(track)">
+        <div class="track-play-btn">
+          <i *ngIf="!(isCurrentTrack(track) && isPlaying)" class="fas fa-play"></i>
+          <i *ngIf="isCurrentTrack(track) && isPlaying" class="fas fa-pause"></i>
+        </div>
+        <div class="track-info">
+          <h4 class="track-title">{{ track.title }}</h4>
+          <p class="track-meta">{{ track.artist }}</p>
+          <p *ngIf="track.description" class="track-desc">{{ track.description }}</p>
+        </div>
+        <div class="track-right">
+          <span class="badge">{{ track.category }}</span>
+          <span class="track-duration"><i class="fas fa-clock"></i> {{ track.duration }}</span>
+        </div>
+      </div>
+      <div *ngIf="filteredTracks.length === 0" class="empty-state">
+        <i class="fas fa-music"></i>
+        <p>No tracks found</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="now-playing" *ngIf="currentTrack">
+  <div class="container">
+    <div class="np-inner">
+      <div class="np-icon"><i class="fas fa-music"></i></div>
+      <div class="np-info">
+        <span class="np-title">{{ currentTrack.title }}</span>
+        <span class="np-artist">{{ currentTrack.artist }}</span>
+      </div>
+      <div class="np-controls">
+        <button (click)="playPrev()" title="Previous"><i class="fas fa-step-backward"></i></button>
+        <button class="np-play" (click)="togglePlayPause()">
+          <i *ngIf="!isPlaying" class="fas fa-play"></i>
+          <i *ngIf="isPlaying" class="fas fa-pause"></i>
+        </button>
+        <button (click)="playNext()" title="Next"><i class="fas fa-step-forward"></i></button>
+      </div>
+      <div class="np-note" *ngIf="!currentTrack.src">
+        <i class="fas fa-info-circle"></i> Add audio file to play
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="page-section">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-video"></i> Video Library</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Discourses &bull; Meditations &bull; Puja &bull; Philosophy</p>
+
+    <div *ngIf="selectedVideo" class="player-area card">
+      <div class="player-header">
+        <h3>{{ selectedVideo.title }}</h3>
+        <button class="close-btn" (click)="closePlayer()" title="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="video-player-box">
+        <video *ngIf="selectedVideo.src" controls [src]="selectedVideo.src" class="video-player"></video>
+        <div *ngIf="!selectedVideo.src" class="video-placeholder">
+          <i class="fas fa-video"></i>
+          <p>Video content will appear here</p>
+          <span>Add video source to play</span>
+        </div>
+      </div>
+      <p class="player-desc">{{ selectedVideo.description }}</p>
+      <div class="player-meta">
+        <span class="badge">{{ selectedVideo.category }}</span>
+        <span class="meta-item"><i class="fas fa-clock"></i> {{ selectedVideo.duration }}</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search videos..." [(ngModel)]="searchQuery" (input)="onSearch()">
+      </div>
+      <div class="category-chips">
+        <button *ngFor="let cat of categories"
+                class="chip"
+                [class.active]="selectedCategory === cat"
+                (click)="filterByCategory(cat)">{{ cat }}</button>
+      </div>
+    </div>
+
+    <div class="video-grid">
+      <div *ngFor="let video of filteredVideos"
+           class="video-card card"
+           [class.selected]="selectedVideo?.id === video.id"
+           (click)="selectVideo(video)">
+        <div class="video-thumb">
+          <img *ngIf="video.thumbnail" [src]="video.thumbnail" [alt]="video.title">
+          <div *ngIf="!video.thumbnail" class="thumb-placeholder">
+            <i class="fas fa-play-circle"></i>
+          </div>
+          <div class="thumb-overlay">
+            <i class="fas fa-play"></i>
+          </div>
+          <span class="thumb-duration">{{ video.duration }}</span>
+        </div>
+        <div class="video-meta">
+          <span class="badge">{{ video.category }}</span>
+          <h4 class="video-title">{{ video.title }}</h4>
+          <p class="video-desc">{{ video.description }}</p>
+        </div>
+      </div>
+      <div *ngIf="filteredVideos.length === 0" class="empty-state">
+        <i class="fas fa-video"></i>
+        <p>No videos found</p>
+      </div>
+    </div>
+  </div>
+</div>

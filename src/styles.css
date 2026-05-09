@@ -1,6 +1,100 @@
-/* Global styles */
-body {
+:root {
+  --saffron: #FF6B00;
+  --saffron-light: #FF9A3C;
+  --gold: #D4A017;
+  --cream: #FFF8F0;
+  --dark: #2C1A00;
+  --text: #3D2B00;
+  --muted: #7A5C2E;
+  --card-bg: #FFFFFF;
+  --border: #E8D5B0;
+  --nav-bg: #1A0A00;
+}
+
+* {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f7f7f7;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: 'Noto Serif', serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  color: var(--saffron);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title i {
+  font-size: 1.4rem;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin-bottom: 28px;
+  font-size: 0.95rem;
+}
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, var(--saffron), var(--gold));
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--saffron);
+  color: white;
+}
+
+.page-section {
+  padding: 40px 0 60px;
 }
